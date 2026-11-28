@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "1.14",
-  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.14/adb-install-v1.14.apk",
-  "notes": "更名为「隔空装」"
+  "versionCode": 16,
+  "versionName": "1.15",
+  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.15/adb-install-v1.15.apk",
+  "notes": "扫描支持自定义端口；扫描页可手动填 IP:端口；支持 Android 11+ 无线调试配对码"
 }
