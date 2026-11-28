@@ -1,6 +1,6 @@
 {
-  "versionCode": 16,
-  "versionName": "1.15",
-  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.15/adb-install-v1.15.apk",
-  "notes": "扫描支持自定义端口；扫描页可手动填 IP:端口；支持 Android 11+ 无线调试配对码"
+  "versionCode": 17,
+  "versionName": "1.16",
+  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.16/adb-install-v1.16.apk",
+  "notes": "修复 Android 11+ 无线调试配对（配对码改为 stdin 传入），配对后自动探测连接端口并连上"
 }
