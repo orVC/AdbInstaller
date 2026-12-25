@@ -10,7 +10,7 @@
 
 ## 下载
 
-到 [Releases](https://github.com/orVC/AdbInstaller/releases/latest) 下载最新的 `adb-install-vX.Y.apk`（当前 v1.17）。
+到 [Releases](https://github.com/orVC/AdbInstaller/releases/latest) 下载最新的 `adb-install-vX.Y.apk`（当前 v1.18）。
 
 手机和电视装**同一个文件**即可，功能完全一样。
 
@@ -52,6 +52,7 @@
 - **触控板**：单指点按 = 点电视对应位置（`input tap`）；按住滑动 = 滑动（`input swipe`）；按住不放 = 长按
 - 下方按钮：返回、主页、菜单、音量-/音量+、↑ ↓ ← →、OK（`input keyevent`）
 - 触控坐标按电视分辨率换算（进入本页时用 `wm size` 读取）
+- 顶部「触控方式」按钮可切换：**触摸**（`input tap`，无指针）/ **鼠标指针**（`input mouse tap`，Android TV 上会显示指针，像坚果控的触控模式）
 ## 五个页签
 
 | 页签 | 作用 |
@@ -89,7 +90,7 @@ An APK installer that runs on the TV / TV box itself: **install apps onto your T
 
 ## Download
 
-Get the latest `adb-install-vX.Y.apk` (currently v1.17) from [Releases](https://github.com/orVC/AdbInstaller/releases/latest).
+Get the latest `adb-install-vX.Y.apk` (currently v1.18) from [Releases](https://github.com/orVC/AdbInstaller/releases/latest).
 
 Install the **same file** on both the phone and the TV — identical functionality.
 
@@ -131,6 +132,7 @@ Once connected, the **遥控 (Remote)** tab turns your phone into a TV remote:
 - **Touchpad**: tap = tap that spot on the TV (`input tap`); drag = swipe (`input swipe`); press and hold = long press
 - Buttons: Back / Home / Menu / Volume -/+ / arrows / OK (`input keyevent`)
 - Touch coordinates are scaled to the TV resolution (read with `wm size` when the tab opens)
+- The **触控方式** button switches the input source: *touch* (`input tap`, no pointer) or *mouse pointer* (`input mouse tap`, shows a pointer on Android TV)
 ## The five tabs
 
 | Tab | What it does |
