@@ -1,6 +1,6 @@
 {
-  "versionCode": 18,
-  "versionName": "1.17",
-  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.17/adb-install-v1.17.apk",
-  "notes": "新增「遥控」页签：触控板点按/滑动/长按 + 方向键/返回/主页/菜单/音量"
+  "versionCode": 19,
+  "versionName": "1.18",
+  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.18/adb-install-v1.18.apk",
+  "notes": "遥控页新增「鼠标指针」触控方式（input mouse tap），并修复手机上按钮要点两次的问题"
 }
