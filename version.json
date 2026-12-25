@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "1.16",
-  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.16/adb-install-v1.16.apk",
-  "notes": "修复 Android 11+ 无线调试配对（配对码改为 stdin 传入），配对后自动探测连接端口并连上"
+  "versionCode": 18,
+  "versionName": "1.17",
+  "apk": "https://github.com/orVC/AdbInstaller/releases/download/v1.17/adb-install-v1.17.apk",
+  "notes": "新增「遥控」页签：触控板点按/滑动/长按 + 方向键/返回/主页/菜单/音量"
 }
