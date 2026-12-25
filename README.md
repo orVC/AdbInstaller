@@ -10,7 +10,7 @@
 
 ## 下载
 
-到 [Releases](https://github.com/orVC/AdbInstaller/releases/latest) 下载最新的 `adb-install-vX.Y.apk`（当前 v1.16）。
+到 [Releases](https://github.com/orVC/AdbInstaller/releases/latest) 下载最新的 `adb-install-vX.Y.apk`（当前 v1.17）。
 
 手机和电视装**同一个文件**即可，功能完全一样。
 
@@ -45,7 +45,14 @@
 
 在「设置」页点「检查更新」：应用会经 `gh-proxy.org` 加速访问 GitHub 读取最新版本，有新版就自动下载并调起系统安装器（覆盖安装，设置保留）。加速失败会自动回退直连。
 
-## 四个页签
+## 遥控（触控 / 方向键）
+
+连上电视后，「遥控」页把手机当电视遥控器：
+
+- **触控板**：单指点按 = 点电视对应位置（`input tap`）；按住滑动 = 滑动（`input swipe`）；按住不放 = 长按
+- 下方按钮：返回、主页、菜单、音量-/音量+、↑ ↓ ← →、OK（`input keyevent`）
+- 触控坐标按电视分辨率换算（进入本页时用 `wm size` 读取）
+## 五个页签
 
 | 页签 | 作用 |
 | --- | --- |
@@ -53,11 +60,13 @@
 | 搜索设备 | 扫描局域网 `1–254` 的指定端口（**可改**，默认 5555；电视显示随机端口时填那个数字），点一下即连接；下方还能手动填 `IP:端口` 直接连 —— 手机给电视装就靠它 |
 | 文件目录 | 内置文件浏览器（不依赖系统 DocumentsUI），选中 APK 直接 adb 安装 |
 | 推送文件 | 手机扫码/浏览器上传到 `/sdcard/AdbInstaller`（默认端口 56789，被占用自动顺延） |
+| 遥控 | 触控板（点按/滑动/长按）+ 返回/主页/菜单/音量/方向键/OK，通过 adb `input` 操作电视 |
 
 ## 常见问题
 
 - **电视上显示的端口不是 5555（比如 `192.168.5.4:38943`）**：安卓 11+ 和不少国产电视的「网络调试 / ADB」会给一个随机端口。把端口数字填到「搜索设备」页顶部的「端口」里再扫描；或直接在下面「手动填电视 IP:端口」里填完整地址点「连接」。
-- **电视要配对码（Android 11+ 无线调试）**：设置页最下方有「Android 11+ 无线调试（需要配对码）」：把无线调试界面「使用配对码配对设备」弹窗里的**配对地址**和 **6 位配对码**填进去，点「配对并连接」。配对成功后应用会自动探测该设备的连接端口并连上（配对端口 ≠ 连接端口）；若没探到，再把「IP 地址和端口」里的那个端口填到扫描页手动连接里。- **扫描不到电视**：确认电视已开「USB 调试 / 网络调试」、手机和电视在同一网段；电视走网线、手机走 4G 都不行。
+- **电视要配对码（Android 11+ 无线调试）**：设置页最下方有「Android 11+ 无线调试（需要配对码）」：把无线调试界面「使用配对码配对设备」弹窗里的**配对地址**和 **6 位配对码**填进去，点「配对并连接」。配对成功后应用会自动探测该设备的连接端口并连上（配对端口 ≠ 连接端口）；若没探到，再把「IP 地址和端口」里的那个端口填到扫描页手动连接里。
+- **扫描不到电视**：确认电视已开「USB 调试 / 网络调试」、手机和电视在同一网段；电视走网线、手机走 4G 都不行。
 - **手机搜到了电视，点连接后仍显示未授权**：电视上必须点「允许 USB 调试吗」里的**始终允许**（部分小米电视弹窗在屏幕左上角，容易漏看），然后再在手机上点一次该设备。
 - **点「选择文件」提示"没有可执行此操作的应用"**：老版本依赖系统文件选择器，现在已内置文件浏览器，不会再出现。
 - **提示「无法执行内置 adb」**：内置 adb 是 ARM32；纯 64 位用户空间的设备需要换 aarch64 版。
@@ -80,7 +89,7 @@ An APK installer that runs on the TV / TV box itself: **install apps onto your T
 
 ## Download
 
-Get the latest `adb-install-vX.Y.apk` (currently v1.16) from [Releases](https://github.com/orVC/AdbInstaller/releases/latest).
+Get the latest `adb-install-vX.Y.apk` (currently v1.17) from [Releases](https://github.com/orVC/AdbInstaller/releases/latest).
 
 Install the **same file** on both the phone and the TV — identical functionality.
 
@@ -115,7 +124,14 @@ Requirements: ADB debugging enabled on the TV, and phone + TV on the **same Wi-F
 
 Tap **检查更新 (Check for updates)** on the *Settings* tab. The app queries GitHub through the `gh-proxy.org` accelerator, downloads a newer APK if any, and opens the system installer (in-place upgrade, settings preserved). Direct connection is used as a fallback if the accelerator fails.
 
-## The four tabs
+## Remote (touchpad / D-pad)
+
+Once connected, the **遥控 (Remote)** tab turns your phone into a TV remote:
+
+- **Touchpad**: tap = tap that spot on the TV (`input tap`); drag = swipe (`input swipe`); press and hold = long press
+- Buttons: Back / Home / Menu / Volume -/+ / arrows / OK (`input keyevent`)
+- Touch coordinates are scaled to the TV resolution (read with `wm size` when the tab opens)
+## The five tabs
 
 | Tab | What it does |
 | --- | --- |
@@ -123,11 +139,13 @@ Tap **检查更新 (Check for updates)** on the *Settings* tab. The app queries 
 | 搜索设备 (Scan) | Scans a **configurable** port (default 5555) across `1–254` of your subnet; tap a device to connect, or type `IP:port` manually below — this is how phone-to-TV install works |
 | 文件目录 (Files) | Built-in file browser (does **not** rely on the system DocumentsUI); select an APK to `adb install` it |
 | 推送文件 (Push) | Phone scans a QR / opens a URL to upload files to `/sdcard/AdbInstaller` (default port 56789, auto-increments if busy) |
+| 遥控 (Remote) | Touchpad (tap / swipe / long-press) + Back / Home / Menu / Volume / D-pad / OK — sends adb `input` to the TV |
 
 ## FAQ
 
 - **The TV shows a port other than 5555 (e.g. `192.168.5.4:38943`)**: Android 11+ and many Chinese TV firmwares expose ADB on a random port. Put that number into the **port** field at the top of the *Scan* tab, or simply type the full `IP:port` in the manual field below and tap *Connect*.
-- **The TV asks for a pairing code (Android 11+ Wireless debugging)**: use "Android 11+ 无线调试（需要配对码）" at the bottom of the Settings tab: enter the **pairing address** and the **6-digit code** from the "Pair device with pairing code" dialog and tap pair. The app then probes for the device's connection port and connects automatically (the pairing port differs from the connection port); if nothing is found, type the port shown next to "IP address & Port" into the manual connect field.- **Scan finds nothing**: make sure USB/Network debugging is enabled on the TV and both devices are on the same subnet. A wired TV plus a phone on mobile data will not work.
+- **The TV asks for a pairing code (Android 11+ Wireless debugging)**: use "Android 11+ 无线调试（需要配对码）" at the bottom of the Settings tab: enter the **pairing address** and the **6-digit code** from the "Pair device with pairing code" dialog and tap pair. The app then probes for the device's connection port and connects automatically (the pairing port differs from the connection port); if nothing is found, type the port shown next to "IP address & Port" into the manual connect field.
+- **Scan finds nothing**: make sure USB/Network debugging is enabled on the TV and both devices are on the same subnet. A wired TV plus a phone on mobile data will not work.
 - **Phone found the TV but still shows "unauthorized"**: you must accept *"Allow USB debugging"* with **Always allow** on the TV (on some Xiaomi TVs the dialog appears in the top-left corner). Then tap the device again on the phone.
 - **"No app can perform this action" when picking a file**: older builds relied on the system file picker; the built-in browser removes that dependency.
 - **"Cannot execute bundled adb"**: the bundled `adb` is ARM32; a 64-bit-only user space needs an aarch64 build.
